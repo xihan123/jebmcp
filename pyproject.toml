@@ -1,0 +1,45 @@
+[project]
+name = "jeb-mcp"
+version = "0.1.0"
+description = "MCP server integration for JEB Decompiler (Official API)"
+readme = "README.md"
+authors = [
+    { name = "xihan123" },
+]
+dependencies = [
+    "fastmcp>=3.4.2",
+]
+requires-python = ">=3.11"
+keywords = ["jeb", "mcp", "decompiler", "reverse-engineering"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development",
+]
+
+[project.urls]
+Homepage = "https://github.com/xihan123/jebmcp"
+Repository = "https://github.com/xihan123/jebmcp"
+Issues = "https://github.com/xihan123/jebmcp/issues"
+
+[project.scripts]
+jeb-mcp = "jeb_mcp.cli:main"
+jeb-mcp-remote = "jeb_mcp.remote_server:main"
+jeb-mcp-plugin-path = "jeb_mcp.cli:print_plugin_path"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jeb_mcp = ["MCP.py", "rules/*.json", "rules/*.txt"]
